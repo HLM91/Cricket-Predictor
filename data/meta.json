@@ -1,0 +1,58 @@
+{
+  "f1": [
+    "score",
+    "wickets",
+    "balls_left",
+    "par"
+  ],
+  "f2": [
+    "runs_needed",
+    "balls_left",
+    "wickets_in_hand",
+    "rrr",
+    "par"
+  ],
+  "full": [
+    "balls",
+    "score",
+    "wkts",
+    "rl12",
+    "wl12",
+    "bats_left",
+    "balls_to_cp",
+    "par_cp",
+    "lp20",
+    "vp20",
+    "striker_r",
+    "nonstriker_r",
+    "rem_r",
+    "bat_xi",
+    "bowl_xi"
+  ],
+  "cps": [
+    [
+      6,
+      36
+    ],
+    [
+      10,
+      60
+    ],
+    [
+      15,
+      90
+    ],
+    [
+      20,
+      120
+    ]
+  ],
+  "par_col": {
+    "36": "lp6",
+    "60": "lp10",
+    "90": "lp15",
+    "120": "lp20"
+  },
+  "sklearn": "1.6.1",
+  "python": "3.13.18"
+}

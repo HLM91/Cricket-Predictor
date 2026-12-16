@@ -1,0 +1,118 @@
+match_id,league,date,season,bat_first,chase_team,inn1_total,inn2_total,bat_first_won
+sat_1343941,sat,2023-01-10,2022/23,Paarl Royals,MI Cape Town,142,143,0
+sat_1343942,sat,2023-01-11,2022/23,Joburg Super Kings,Durban's Super Giants,190,174,1
+sat_1343943,sat,2023-01-12,2022/23,Pretoria Capitals,Sunrisers Eastern Cape,193,170,1
+sat_1343944,sat,2023-01-13,2022/23,Joburg Super Kings,Paarl Royals,81,82,0
+sat_1343945,sat,2023-01-13,2022/23,MI Cape Town,Durban's Super Giants,152,154,0
+sat_1343946,sat,2023-01-14,2022/23,Pretoria Capitals,Sunrisers Eastern Cape,216,179,1
+sat_1343947,sat,2023-01-14,2022/23,Joburg Super Kings,MI Cape Town,105,107,0
+sat_1343948,sat,2023-01-15,2022/23,Durban's Super Giants,Paarl Royals,216,189,1
+sat_1343949,sat,2023-01-16,2022/23,MI Cape Town,Sunrisers Eastern Cape,158,162,0
+sat_1343950,sat,2023-01-17,2022/23,Paarl Royals,Durban's Super Giants,169,159,1
+sat_1343951,sat,2023-01-17,2022/23,Joburg Super Kings,Pretoria Capitals,168,162,1
+sat_1343952,sat,2023-01-18,2022/23,MI Cape Town,Sunrisers Eastern Cape,171,172,0
+sat_1343953,sat,2023-01-18,2022/23,Joburg Super Kings,Pretoria Capitals,122,123,0
+sat_1343954,sat,2023-01-19,2022/23,Paarl Royals,Sunrisers Eastern Cape,127,131,0
+sat_1343955,sat,2023-01-20,2022/23,Durban's Super Giants,Pretoria Capitals,80,84,0
+sat_1343956,sat,2023-01-21,2022/23,MI Cape Town,Paarl Royals,142,129,1
+sat_1343957,sat,2023-01-21,2022/23,Sunrisers Eastern Cape,Joburg Super Kings,127,128,0
+sat_1343958,sat,2023-01-22,2022/23,Pretoria Capitals,Paarl Royals,158,162,0
+sat_1343959,sat,2023-01-22,2022/23,Sunrisers Eastern Cape,Durban's Super Giants,210,86,1
+sat_1343960,sat,2023-01-23,2022/23,Pretoria Capitals,MI Cape Town,182,130,1
+sat_1343961,sat,2023-01-24,2022/23,Sunrisers Eastern Cape,Paarl Royals,130,131,0
+sat_1343962,sat,2023-01-24,2022/23,Durban's Super Giants,Joburg Super Kings,178,182,0
+sat_1343963,sat,2023-02-02,2022/23,MI Cape Town,Durban's Super Giants,165,169,0
+sat_1343966,sat,2023-02-04,2022/23,MI Cape Town,Pretoria Capitals,159,160,0
+sat_1343967,sat,2023-02-05,2022/23,Joburg Super Kings,Sunrisers Eastern Cape,160,136,1
+sat_1343968,sat,2023-02-05,2022/23,Durban's Super Giants,Pretoria Capitals,254,103,1
+sat_1343969,sat,2023-02-06,2022/23,Joburg Super Kings,MI Cape Town,189,113,1
+sat_1343970,sat,2023-02-07,2022/23,Pretoria Capitals,Paarl Royals,226,167,1
+sat_1343971,sat,2023-02-08,2022/23,Pretoria Capitals,Paarl Royals,153,124,1
+sat_1343972,sat,2023-02-09,2022/23,Sunrisers Eastern Cape,Joburg Super Kings,213,199,1
+sat_1343973,sat,2023-02-11,2022/23,Pretoria Capitals,Sunrisers Eastern Cape,135,137,0
+sat_1392654,sat,2024-01-12,2023/24,Paarl Royals,Pretoria Capitals,160,133,1
+sat_1392655,sat,2024-01-13,2023/24,MI Cape Town,Joburg Super Kings,243,145,1
+sat_1392656,sat,2024-01-13,2023/24,Durban's Super Giants,Sunrisers Eastern Cape,225,190,1
+sat_1392657,sat,2024-01-14,2023/24,Paarl Royals,Pretoria Capitals,210,200,1
+sat_1392658,sat,2024-01-15,2023/24,Durban's Super Giants,Joburg Super Kings,145,108,1
+sat_1392659,sat,2024-01-16,2023/24,Sunrisers Eastern Cape,MI Cape Town,202,198,1
+sat_1392660,sat,2024-01-17,2023/24,Joburg Super Kings,Paarl Royals,134,135,0
+sat_1392661,sat,2024-01-18,2023/24,Pretoria Capitals,Durban's Super Giants,204,187,1
+sat_1392662,sat,2024-01-19,2023/24,Paarl Royals,MI Cape Town,172,175,0
+sat_1392663,sat,2024-01-20,2023/24,Durban's Super Giants,Sunrisers Eastern Cape,159,163,0
+sat_1392664,sat,2024-01-20,2023/24,Pretoria Capitals,Joburg Super Kings,167,171,0
+sat_1392665,sat,2024-01-21,2023/24,Paarl Royals,MI Cape Town,162,103,1
+sat_1392666,sat,2024-01-22,2023/24,Pretoria Capitals,Sunrisers Eastern Cape,52,54,0
+sat_1392667,sat,2024-01-23,2023/24,Durban's Super Giants,MI Cape Town,157,121,1
+sat_1392668,sat,2024-01-24,2023/24,Joburg Super Kings,Paarl Royals,168,171,0
+sat_1392669,sat,2024-01-25,2023/24,Pretoria Capitals,Sunrisers Eastern Cape,125,122,1
+sat_1392670,sat,2024-01-26,2023/24,Durban's Super Giants,Paarl Royals,190,133,1
+sat_1392671,sat,2024-01-27,2023/24,Sunrisers Eastern Cape,MI Cape Town,175,171,1
+sat_1392673,sat,2024-01-28,2023/24,Durban's Super Giants,Paarl Royals,208,83,1
+sat_1392675,sat,2024-01-30,2023/24,Durban's Super Giants,Pretoria Capitals,174,166,1
+sat_1392676,sat,2024-01-31,2023/24,Joburg Super Kings,Sunrisers Eastern Cape,78,79,0
+sat_1392677,sat,2024-02-01,2023/24,MI Cape Town,Pretoria Capitals,248,214,1
+sat_1392678,sat,2024-02-02,2023/24,Sunrisers Eastern Cape,Paarl Royals,208,164,1
+sat_1392679,sat,2024-02-03,2023/24,MI Cape Town,Pretoria Capitals,163,167,0
+sat_1392680,sat,2024-02-03,2023/24,Durban's Super Giants,Joburg Super Kings,203,209,0
+sat_1392681,sat,2024-02-04,2023/24,Paarl Royals,Sunrisers Eastern Cape,159,165,0
+sat_1392682,sat,2024-02-06,2023/24,Sunrisers Eastern Cape,Durban's Super Giants,157,106,1
+sat_1392683,sat,2024-02-07,2023/24,Paarl Royals,Joburg Super Kings,138,139,0
+sat_1392684,sat,2024-02-08,2023/24,Durban's Super Giants,Joburg Super Kings,211,142,1
+sat_1392685,sat,2024-02-10,2023/24,Sunrisers Eastern Cape,Durban's Super Giants,204,115,1
+sat_1449634,sat,2025-01-09,2024/25,MI Cape Town,Sunrisers Eastern Cape,174,77,1
+sat_1449635,sat,2025-01-10,2024/25,Durban's Super Giants,Pretoria Capitals,209,207,1
+sat_1449636,sat,2025-01-11,2024/25,Sunrisers Eastern Cape,Paarl Royals,175,176,0
+sat_1449639,sat,2025-01-13,2024/25,MI Cape Town,Paarl Royals,172,139,1
+sat_1449640,sat,2025-01-14,2024/25,Sunrisers Eastern Cape,Pretoria Capitals,113,115,0
+sat_1449641,sat,2025-01-14,2024/25,Joburg Super Kings,Durban's Super Giants,169,141,1
+sat_1449642,sat,2025-01-15,2024/25,MI Cape Town,Paarl Royals,158,159,0
+sat_1449644,sat,2025-01-17,2024/25,Sunrisers Eastern Cape,Durban's Super Giants,165,107,1
+sat_1449645,sat,2025-01-18,2024/25,Pretoria Capitals,Paarl Royals,212,213,0
+sat_1449646,sat,2025-01-18,2024/25,Joburg Super Kings,MI Cape Town,172,173,0
+sat_1449647,sat,2025-01-19,2024/25,Durban's Super Giants,Sunrisers Eastern Cape,115,117,0
+sat_1449648,sat,2025-01-20,2024/25,Joburg Super Kings,Paarl Royals,146,150,0
+sat_1449650,sat,2025-01-22,2024/25,Sunrisers Eastern Cape,Pretoria Capitals,149,97,1
+sat_1449651,sat,2025-01-23,2024/25,Durban's Super Giants,Paarl Royals,142,146,0
+sat_1449652,sat,2025-01-24,2024/25,Sunrisers Eastern Cape,Joburg Super Kings,165,151,1
+sat_1449653,sat,2025-01-25,2024/25,Paarl Royals,Pretoria Capitals,140,129,1
+sat_1449654,sat,2025-01-25,2024/25,Durban's Super Giants,MI Cape Town,149,154,0
+sat_1449655,sat,2025-01-26,2024/25,Sunrisers Eastern Cape,Joburg Super Kings,118,119,0
+sat_1449656,sat,2025-01-27,2024/25,Durban's Super Giants,Paarl Royals,143,147,0
+sat_1449657,sat,2025-01-28,2024/25,Joburg Super Kings,Pretoria Capitals,99,100,0
+sat_1449658,sat,2025-01-29,2024/25,Sunrisers Eastern Cape,MI Cape Town,107,110,0
+sat_1449659,sat,2025-01-30,2024/25,Paarl Royals,Joburg Super Kings,150,151,0
+sat_1449660,sat,2025-01-31,2024/25,MI Cape Town,Pretoria Capitals,222,195,1
+sat_1449661,sat,2025-02-01,2024/25,Sunrisers Eastern Cape,Paarl Royals,148,100,1
+sat_1449663,sat,2025-02-02,2024/25,MI Cape Town,Pretoria Capitals,201,106,1
+sat_1449664,sat,2025-02-04,2024/25,MI Cape Town,Paarl Royals,199,160,1
+sat_1449665,sat,2025-02-05,2024/25,Sunrisers Eastern Cape,Joburg Super Kings,184,152,1
+sat_1449666,sat,2025-02-06,2024/25,Paarl Royals,Sunrisers Eastern Cape,175,177,0
+sat_1449667,sat,2025-02-08,2024/25,MI Cape Town,Sunrisers Eastern Cape,181,105,1
+sat_1494253,sat,2025-12-26,2025/26,Durban's Super Giants,MI Cape Town,232,217,1
+sat_1494254,sat,2025-12-27,2025/26,Joburg Super Kings,Pretoria Capitals,168,146,1
+sat_1494255,sat,2025-12-27,2025/26,Sunrisers Eastern Cape,Paarl Royals,186,49,1
+sat_1494257,sat,2025-12-29,2025/26,Sunrisers Eastern Cape,Pretoria Capitals,188,140,1
+sat_1494258,sat,2025-12-30,2025/26,Durban's Super Giants,Joburg Super Kings,86,88,0
+sat_1494259,sat,2025-12-31,2025/26,Sunrisers Eastern Cape,Paarl Royals,149,150,0
+sat_1494260,sat,2025-12-31,2025/26,Pretoria Capitals,MI Cape Town,220,135,1
+sat_1494262,sat,2026-01-02,2025/26,Paarl Royals,MI Cape Town,181,180,1
+sat_1494265,sat,2026-01-04,2025/26,MI Cape Town,Paarl Royals,88,90,0
+sat_1494266,sat,2026-01-05,2025/26,Pretoria Capitals,Sunrisers Eastern Cape,176,177,0
+sat_1494268,sat,2026-01-07,2025/26,Pretoria Capitals,Durban's Super Giants,201,186,1
+sat_1494271,sat,2026-01-10,2025/26,Pretoria Capitals,Paarl Royals,138,117,1
+sat_1494272,sat,2026-01-10,2025/26,MI Cape Town,Joburg Super Kings,234,198,1
+sat_1494273,sat,2026-01-11,2025/26,Sunrisers Eastern Cape,Durban's Super Giants,158,162,0
+sat_1494274,sat,2026-01-12,2025/26,Pretoria Capitals,MI Cape Town,185,132,1
+sat_1494275,sat,2026-01-13,2025/26,Durban's Super Giants,Paarl Royals,186,191,0
+sat_1494276,sat,2026-01-14,2025/26,Sunrisers Eastern Cape,Joburg Super Kings,178,117,1
+sat_1494277,sat,2026-01-15,2025/26,Pretoria Capitals,Paarl Royals,127,128,0
+sat_1494278,sat,2026-01-16,2025/26,Sunrisers Eastern Cape,MI Cape Town,139,140,0
+sat_1494279,sat,2026-01-17,2025/26,Durban's Super Giants,Paarl Royals,189,131,1
+sat_1494280,sat,2026-01-17,2025/26,Pretoria Capitals,Joburg Super Kings,143,122,1
+sat_1494281,sat,2026-01-18,2025/26,MI Cape Town,Sunrisers Eastern Cape,148,149,0
+sat_1494282,sat,2026-01-19,2025/26,Joburg Super Kings,Paarl Royals,166,122,1
+sat_1494283,sat,2026-01-21,2025/26,Sunrisers Eastern Cape,Pretoria Capitals,170,172,0
+sat_1494284,sat,2026-01-22,2025/26,Paarl Royals,Joburg Super Kings,210,174,1
+sat_1494285,sat,2026-01-23,2025/26,Paarl Royals,Sunrisers Eastern Cape,114,117,0
+sat_1494286,sat,2026-01-25,2025/26,Pretoria Capitals,Sunrisers Eastern Cape,158,162,0
