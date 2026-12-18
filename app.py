@@ -1,9 +1,10 @@
 """
 SA20 live predictor - Streamlit demo.
 
-Pick a past SA20 match and replay it ball by ball. For every ball you see:
-  * the live win probability (both innings)
-  * the projected first-innings score at overs 6, 10, 15 and 20, with an 80% range
+Two modes:
+  * Replay a past SA20 match ball by ball, with live win probability and projected score.
+  * Try your own situation: type in a score, wickets and overs and get the model's view,
+    plus "what if the next over goes like this?" scenarios.
 
 Models were trained on other T20 leagues and on matches before 2024. They never saw SA20.
 """
@@ -46,6 +47,7 @@ PAR_COL = {int(k): v for k, v in meta["par_col"].items()}
 F1, F2, FULL = meta["f1"], meta["f2"], meta["full"]
 
 
+# ------------------------------------------------------------ shared helpers
 def design(d, cp):
     d = d.copy()
     d["balls_to_cp"] = cp - d["balls"]
@@ -64,7 +66,7 @@ def project_trace(sc_rows):
 
 
 def project_now(row):
-    """Projected score at each upcoming checkpoint from one state."""
+    """Projected score at each upcoming checkpoint from one state (a one-row DataFrame)."""
     out = {}
     for ov, cp in CPS.items():
         if cp <= int(row["balls"].iloc[0]):
@@ -78,11 +80,199 @@ def project_now(row):
     return out
 
 
-# ------------------------------------------------------------ header
+def honesty():
+    with st.expander("How good are these predictions? (measured on SA20 matches the models never saw)"):
+        st.markdown("""
+**Before the match: no real edge.** Lineup ratings predict results between mismatched teams (international
+T20s, about 67% accuracy), but in balanced franchise leagues like SA20 a pre-match model was no better than a
+coin flip (log loss 0.697 against 0.693 for a coin flip). So this demo does not give a pre-match pick.
+
+**Live win probability: strong, especially in the chase.**
+
+| | log loss (coin flip = 0.693) | accuracy |
+|---|---|---|
+| Chase, all balls | 0.346 | 83% |
+| Chase, last 5 overs | 0.176 | 94% |
+| First innings, all balls | 0.609 | 64% |
+| First innings, first 5 overs | 0.686 | 53% (near a coin flip, as it should be) |
+
+**Projected score: beats a plain run-rate projection.** Average miss in runs, SA20, projecting the final score:
+
+| made after | run rate | this model |
+|---|---|---|
+| over 6 | 28.0 | 21.5 |
+| over 10 | 24.1 | 18.3 |
+| over 15 | 16.8 | 12.8 |
+
+The 80% ranges actually contained the result about 70-79% of the time, so read them as roughly three in four.
+Player ratings added almost nothing once a match was under way. Models cannot foresee a collapse; they only react to one.
+""")
+
+
+# ------------------------------------------------------------ custom-situation helpers
+def win_prob(innings, balls, runs, wkts, target, par20):
+    """Probability that the BATTING side wins, from a typed-in state."""
+    left = 120 - balls
+    row = {"score": runs, "wickets": wkts, "balls_left": left, "par": par20}
+    if innings == 2:
+        need = target - runs
+        row.update({"runs_needed": need, "wickets_in_hand": 10 - wkts, "rrr": need * 6 / left})
+        return float(M2.predict_proba(np.array([[row[f] for f in F2]]))[0, 1])
+    return float(M1.predict_proba(np.array([[row[f] for f in F1]]))[0, 1])
+
+
+def projections(balls, runs, wkts, rl12, wl12, par20, pr):
+    """Projected score at each upcoming checkpoint from a typed-in first-innings state."""
+    ref = score.iloc[-1]                       # most recent SA20 league typicals, used only for shape
+    scale = par20 / ref["lp20"]
+    lp = {"lp6": ref["lp6"] * scale, "lp10": ref["lp10"] * scale, "lp15": ref["lp15"] * scale, "lp20": par20}
+    out = {}
+    for ov, cp in CPS.items():
+        if cp <= balls:
+            continue
+        row = {"balls": balls, "score": runs, "wkts": wkts, "rl12": rl12, "wl12": wl12,
+               "bats_left": max(9 - wkts, 0), "balls_to_cp": cp - balls, "par_cp": lp[PAR_COL[cp]],
+               "lp20": par20, "vp20": par20, "striker_r": pr["striker"], "nonstriker_r": pr["nonstriker"],
+               "rem_r": pr["rem"], "bat_xi": pr["bat_xi"], "bowl_xi": pr["bowl_xi"]}
+        X = np.array([[row[f] for f in FULL]])
+        m = SCORE[cp]
+        mean = runs + m["mean"].predict(X)[0]
+        lo, hi = runs + m["q10"].predict(X)[0], runs + m["q90"].predict(X)[0]
+        out[ov] = (mean, min(lo, mean), max(hi, mean))
+    return out
+
+
+def custom_ui():
+    st.subheader("Try your own situation")
+    st.caption("Describe a moment in a T20 innings. The models read the score, wickets, overs and the ground's "
+               "typical score. Nothing here is a real match, and it is not betting advice.")
+
+    ref = score.iloc[-1]
+    c1, c2 = st.columns(2)
+    innings = c1.radio("Innings", [1, 2], horizontal=True, key="c_innings")
+    par20 = c2.number_input("Typical first-innings score at this ground", 100, 220, int(round(ref["lp20"])),
+                            step=5, key="c_par",
+                            help="The default is SA20's recent average. Raise it for a high-scoring ground.")
+
+    a, b, c, d = st.columns(4)
+    overs_done = a.number_input("Overs completed", 0, 19, 10, key="c_ov")
+    balls_in = b.number_input("Balls in the current over", 0, 5, 0, key="c_bl")
+    runs = c.number_input("Score", 0, 300, 82, key="c_score")
+    wkts = d.number_input("Wickets lost", 0, 9, 2, key="c_wk")
+    balls = int(overs_done * 6 + balls_in)
+
+    target = None
+    if innings == 2:
+        target = st.number_input("Target (runs needed to win)", 1, 300, 165, key="c_target")
+        if runs >= target:
+            st.success("The score has reached the target: the chasing side has won.")
+            return
+
+    known = st.checkbox("I know the runs and wickets in the last 2 overs", key="c_known")
+    if known:
+        e, f = st.columns(2)
+        rl12 = e.number_input("Runs in the last 12 balls", 0, 60, min(int(runs), 12), key="c_rl")
+        wl12 = f.number_input("Wickets in the last 12 balls", 0, 6, 0, key="c_wl")
+    else:
+        share = min(12, balls) / max(balls, 1)          # assume the recent past looks like the innings so far
+        rl12, wl12 = runs * share, wkts * share
+
+    with st.expander("Optional: player strength (advanced; leave at 0 for an average side)"):
+        st.caption("Batting numbers are runs per 100 balls above the league average, bowling is runs per over "
+                   "better than average. Once a match is under way these add very little, which is why 0 is fine.")
+        g1, g2, g3 = st.columns(3)
+        pr = {"striker": g1.slider("Batter on strike", -30, 30, 0, key="c_s1"),
+              "nonstriker": g2.slider("Non-striker", -30, 30, 0, key="c_s2"),
+              "rem": g3.slider("Batters still to come (average)", -30, 30, 0, key="c_s3")}
+        h1, h2 = st.columns(2)
+        pr["bat_xi"] = h1.slider("Batting side overall", -15, 15, 0, key="c_s4")
+        pr["bowl_xi"] = h2.slider("Opposing attack", -1.0, 1.0, 0.0, 0.1, key="c_s5")
+
+    st.divider()
+    left = 120 - balls
+    overs_txt = f"{balls // 6}.{balls % 6}"
+    p = win_prob(innings, balls, runs, wkts, target, par20)
+    pj = {}
+
+    if innings == 1:
+        m1_, m2_, m3_ = st.columns(3)
+        m1_.metric("Score", f"{int(runs)}/{int(wkts)}", f"{overs_txt} overs", delta_color="off")
+        m2_.metric("Batting side win chance", f"{p:.0%}")
+        crr = runs * 6 / balls if balls else 0.0
+        m3_.metric("Current run rate", f"{crr:.2f}")
+        st.progress(min(max(p, 0.0), 1.0))
+        if balls < 30:
+            st.info("Early in the first innings, win probability stays close to 50%: a score after a few overs "
+                    "says little about who wins. That's expected, not a flaw.")
+
+        pj = projections(balls, runs, wkts, rl12, wl12, par20, pr)
+        if pj:
+            st.markdown("**Projected score** (80% range in brackets)")
+            cols = st.columns(len(pj))
+            for col, (ov, (mean, lo, hi)) in zip(cols, pj.items()):
+                col.metric(f"At the end of over {ov}", f"{mean:.0f}", f"{lo:.0f}-{hi:.0f}", delta_color="off")
+            fig, ax = plt.subplots(figsize=(6, 3))
+            xs = list(pj)
+            ys = np.array([pj[o][0] for o in xs])
+            err = np.array([[pj[o][0] - pj[o][1] for o in xs], [pj[o][2] - pj[o][0] for o in xs]])
+            ax.errorbar(xs, ys, yerr=err, fmt="o-", capsize=4)
+            ax.set_xticks(xs)
+            ax.set_xlabel("end of over")
+            ax.set_ylabel("projected score")
+            fig.tight_layout()
+            st.pyplot(fig)
+            plt.close(fig)
+    else:
+        need = int(target - runs)
+        m1_, m2_, m3_ = st.columns(3)
+        m1_.metric("Chasing side", f"{int(runs)}/{int(wkts)}", f"{overs_txt} overs", delta_color="off")
+        m2_.metric("Need", f"{need} off {left}", f"required rate {need * 6 / left:.2f}", delta_color="off")
+        m3_.metric("Chasing side win chance", f"{p:.0%}")
+        st.progress(min(max(p, 0.0), 1.0))
+
+    # ---- what if the next over goes like this?
+    st.markdown("**What if the next over goes like this?**")
+    scenarios = [("Quiet over: 4 runs", 4, 0), ("Good over: 10 runs", 10, 0),
+                 ("Big over: 16 runs", 16, 0), ("A wicket and 4 runs", 4, 1)]
+    rows = []
+    label = "Batting side win chance" if innings == 1 else "Chasing side win chance"
+    for name, r, w in scenarios:
+        nb, nr, nw = balls + 6, runs + r, wkts + w
+        if nb > 119 or nw > 9:
+            continue
+        if innings == 2 and nr >= target:
+            rows.append({"Next over": name, "Score": f"{nr}/{nw}", label: "100% (target reached)",
+                         "Projected final": "-"})
+            continue
+        pp = win_prob(innings, nb, nr, nw, target, par20)
+        proj_txt = "-"
+        if innings == 1:
+            pj2 = projections(nb, nr, nw, rl12 / 2 + r, wl12 / 2 + w, par20, pr)
+            if 20 in pj2:
+                proj_txt = f"{pj2[20][0]:.0f}"
+        rows.append({"Next over": name, "Score": f"{nr}/{nw}", label: f"{pp:.0%}", "Projected final": proj_txt})
+    if rows:
+        now_proj = f"{pj[20][0]:.0f}" if (innings == 1 and 20 in pj) else "-"
+        rows.insert(0, {"Next over": "(right now)", "Score": f"{int(runs)}/{int(wkts)}", label: f"{p:.0%}",
+                        "Projected final": now_proj})
+        st.dataframe(pd.DataFrame(rows), hide_index=True)
+        st.caption("The scenarios assume the previous over looked like the last two overs on average. "
+                   "They show how sensitive the model is to one over, which is why a wicket matters most early.")
+    honesty()
+
+
+# ------------------------------------------------------------ header and mode
 st.title("🏏 SA20 live predictor")
 st.caption("A statistics and machine-learning project. Predictions are probabilities, not certainties, "
            "and this is not betting advice. The models never saw SA20 when they were trained.")
 
+mode = st.sidebar.radio("Mode", ["Replay a past match", "Try your own situation"], key="mode")
+if mode == "Try your own situation":
+    custom_ui()
+    st.caption("Data: Cricsheet (cricsheet.org), used under the Open Data Commons Attribution License.")
+    st.stop()
+
+# ------------------------------------------------------------ replay mode
 matches = matches.sort_values("date", ascending=False)
 labels = {r.match_id: f"{r.date.date()}  |  {r.bat_first} {int(r.inn1_total)} v {r.chase_team} {int(r.inn2_total)}"
           for r in matches.itertuples()}
@@ -122,7 +312,6 @@ st.slider("Ball of the match", 0, n - 1, key=key)
 view = st.empty()
 
 
-# ------------------------------------------------------------ drawing
 def draw(i):
     r = g.iloc[i]
     innings = int(r["innings"])
@@ -200,30 +389,5 @@ if play:
 else:
     draw(st.session_state[key])
 
-# ------------------------------------------------------------ honesty
-with st.expander("How good are these predictions? (measured on SA20 matches the models never saw)"):
-    st.markdown("""
-**Before the match: no real edge.** Lineup ratings predict results between mismatched teams (international
-T20s, about 67% accuracy), but in balanced franchise leagues like SA20 a pre-match model was no better than a
-coin flip (log loss 0.697 against 0.693 for a coin flip). So this demo does not give a pre-match pick.
-
-**Live win probability: strong, especially in the chase.**
-
-| | log loss (coin flip = 0.693) | accuracy |
-|---|---|---|
-| Chase, all balls | 0.346 | 83% |
-| Chase, last 5 overs | 0.176 | 94% |
-| First innings, all balls | 0.609 | 64% |
-| First innings, first 5 overs | 0.686 | 53% (near a coin flip, as it should be) |
-
-**Projected score: beats a plain run-rate projection.** Average miss in runs, SA20, projecting the final score:
-
-| made after | run rate | this model |
-|---|---|---|
-| over 6 | 28.0 | 21.5 |
-| over 10 | 24.1 | 18.3 |
-| over 15 | 16.8 | 12.8 |
-
-The 80% ranges actually contained the result about 70-79% of the time, so read them as roughly three in four.
-Player ratings added almost nothing once a match was under way. Models cannot foresee a collapse; they only react to one.
-""")
+honesty()
+st.caption("Data: Cricsheet (cricsheet.org), used under the Open Data Commons Attribution License.")
